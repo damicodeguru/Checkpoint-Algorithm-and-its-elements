@@ -1,0 +1,31 @@
+ALGORITHM Sentence
+VAR
+  c : Character
+  L, W, V : Integer
+BEGIN
+  L := 0
+  W := 1
+  V := 0
+
+  READ(c)
+  WHILE (c <> '.') DO
+    L := L + 1
+
+    IF (c = ' ') THEN
+      W := W + 1
+    ENDIF
+
+    IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u'
+    OR c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U') THEN
+      V := V + 1
+    ENDIF
+
+    READ(c)
+  ENDWHILE
+
+  L := L + 1
+
+  WRITE("Length = ", L)
+  WRITE("Words = ", W)
+  WRITE("Vowels = ", V)
+END
